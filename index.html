@@ -1,0 +1,76 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc" aria-label="Calculator">
+    <header class="calc-top">
+      <h1>Calculator</h1>
+      <div class="tools">
+        <button id="historyBtn" class="tool" type="button" title="History" aria-label="Show history" aria-expanded="false">&#9719;</button>
+        <button id="themeBtn" class="tool" type="button"></button>
+      </div>
+    </header>
+
+    <div class="screen" id="screen" title="Click to copy the result">
+      <div class="expr" id="expr"></div>
+      <output class="value" id="value" aria-live="polite">0</output>
+    </div>
+
+    <div class="pad">
+      <div class="keys" id="keys">
+        <button class="key fn" data-action="clear"   data-key="Escape">AC</button>
+        <button class="key fn" data-action="negate"  data-key="n" aria-label="Toggle plus or minus">&plusmn;</button>
+        <button class="key fn" data-action="percent" data-key="%">%</button>
+        <button class="key op" data-action="op" data-value="/" data-key="/" aria-label="Divide">&divide;</button>
+
+        <button class="key" data-action="digit" data-value="7" data-key="7">7</button>
+        <button class="key" data-action="digit" data-value="8" data-key="8">8</button>
+        <button class="key" data-action="digit" data-value="9" data-key="9">9</button>
+        <button class="key op" data-action="op" data-value="*" data-key="*" aria-label="Multiply">&times;</button>
+
+        <button class="key" data-action="digit" data-value="4" data-key="4">4</button>
+        <button class="key" data-action="digit" data-value="5" data-key="5">5</button>
+        <button class="key" data-action="digit" data-value="6" data-key="6">6</button>
+        <button class="key op" data-action="op" data-value="-" data-key="-" aria-label="Subtract">&minus;</button>
+
+        <button class="key" data-action="digit" data-value="1" data-key="1">1</button>
+        <button class="key" data-action="digit" data-value="2" data-key="2">2</button>
+        <button class="key" data-action="digit" data-value="3" data-key="3">3</button>
+        <button class="key op" data-action="op" data-value="+" data-key="+" aria-label="Add">+</button>
+
+        <button class="key" data-action="back" data-key="Backspace" aria-label="Backspace">&#9003;</button>
+        <button class="key" data-action="digit" data-value="0" data-key="0">0</button>
+        <button class="key" data-action="dot" data-key=".">.</button>
+        <button class="key eq" data-action="equals" data-key="Enter" aria-label="Equals">=</button>
+      </div>
+
+      <section class="drawer" id="drawer" aria-label="History" aria-hidden="true">
+        <div class="drawer-head">
+          <h2>History</h2>
+          <div>
+            <button id="clearHistory" class="link-btn" type="button">Clear</button>
+            <button id="closeHistory" class="link-btn" type="button">Close</button>
+          </div>
+        </div>
+        <ul id="historyList"></ul>
+        <p class="history-empty" id="historyEmpty">Your calculations will appear here.</p>
+      </section>
+    </div>
+
+    <p class="hint">Keys: 0-9 &nbsp;. &nbsp;+ &minus; * / &nbsp;% &nbsp;Enter &nbsp;Backspace &nbsp;Esc</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
